@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Hobbies</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>My Hobbies</h2>
+  <p>Click a hobby to learn more about it:</p>
+
+  <!-- Hobby Buttons -->
+  <button class="btn btn-primary m-2 hobby-btn" 
+    data-hobby="Reading" 
+    data-description="I enjoy reading books because it helps me learn new things and explore new worlds."
+    data-img="images/Book.png">
+    Reading
+  </button>
+
+ <button class="btn btn-success m-2 hobby-btn" 
+    data-hobby="Playing Games" 
+    data-description="I love playing games because it is fun and improves my problem-solving skills."
+    data-img="images/gaming.png">
+    Playing Games
+</button>
+
+  <button class="btn btn-warning m-2 hobby-btn" 
+    data-hobby="Watching Movies" 
+    data-description="Biking around the town refreshes my mind from worries and exhaustion, it is soothing seeing the green field getting washed by the wind."
+    data-img="images/Biking.webp">
+    Biking
+  </button>
+
+  <!-- Modal -->
+  <div class="modal fade" id="hobbyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Hobby</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImage" src="" alt="Hobby Image">
+          <p id="modalDescription">Description will appear here...</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript Logic -->
+  <script>
+    const hobbyButtons = document.querySelectorAll(".hobby-btn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalImage = document.getElementById("modalImage");
+
+    hobbyButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const hobby = button.getAttribute("data-hobby");
+        const description = button.getAttribute("data-description");
+        const image = button.getAttribute("data-img");
+
+        modalTitle.textContent = hobby;
+        modalDescription.textContent = description;
+        modalImage.src = image;
+
+        const myModal = new bootstrap.Modal(document.getElementById("hobbyModal"));
+        myModal.show();
+      });
+    });
+  </script>
+
+</body>
+</html>
